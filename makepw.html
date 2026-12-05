@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة الإدارة - توليد كود اشتراك</title>
+    <style>
+        body { font-family: system-ui, -apple-system, sans-serif; background: #090d16; color: #f8fafc; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .generator-box { background: #161f33; padding: 2.5rem; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.6); width: 100%; max-width: 450px; border: 1px solid #2a3958; text-align: center; }
+        h2 { color: #10b981; margin-top: 0; }
+        .time-info { background: #0f172a; padding: 12px; border-radius: 8px; font-size: 0.85rem; color: #94a3b8; margin-bottom: 20px; border: 1px solid #1e293b; }
+        .serial-display { background: #020617; color: #38bdf8; font-family: monospace; font-size: 1.5rem; font-weight: bold; padding: 15px; border-radius: 8px; border: 2px dashed #0284c7; margin: 15px 0; letter-spacing: 2px; user-select: all; }
+        .btn-group { display: flex; gap: 10px; }
+        button { flex: 1; padding: 12px; border: none; border-radius: 8px; font-size: 1rem; font-weight: bold; cursor: pointer; transition: 0.2s; }
+        .btn-gen { background: #10b981; color: #022c22; }
+        .btn-gen:hover { background: #059669; color: white; }
+        .btn-copy { background: #3b82f6; color: white; }
+        .btn-copy:hover { background: #2563eb; }
+        .timer { margin-top: 15px; font-size: 0.9rem; color: #fbbf24; }
+    </style>
+</head>
+<body>
+
+    <div class="generator-box">
+        <h2>مولّد الأكواد السري 🔐</h2>
+        <div class="time-info" id="clockDisplay">جاري قراءة الوقت...</div>
+        
+        <div class="serial-display" id="serialOutput">اضغط توليد</div>
+        
+        <div class="btn-group">
+            <button class="btn-gen" onclick="generateSerial()">توليد رقم جديد</button>
+            <button class="btn-copy" onclick="copySerial()">نسخ الكود</button>
+        </div>
+
+        <div class="timer" id="countdown"></div>
+    </div>
+
+    <script>
+        const SECRET_KEY = 7391824; // نفس المفتاح السري
+        let timerInterval;
+
+        // تحديث الساعة الحية لعرض الثواني والدقائق والساعات والشهر والسنة
+        function updateClock() {
+            const now = new Date();
+            const str = `التاريخ: ${now.getFullYear()}/${now.getMonth()+1}/${now.getDate()} | الساعة: ${now.getHours()}:${now.getMinutes()}:${now.getSeconds()}`;
+            document.getElementById('clockDisplay').innerText = str;
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        function generateSerial() {
+            // الوقت الحالي بالثواني (يشمل السنة والشهر واليوم والساعة والدقيقة والثانية)
+            const currentTimeSec = Math.floor(Date.now() / 1000);
+            
+            // تشفير الوقت باستخدام XOR مع المفتاح السري وتحويله لنظام الأساس 36 (حروف وأرقام)
+            const encodedTime = (currentTimeSec ^ SECRET_KEY);
+            const part1 = encodedTime.toString(36).toUpperCase();
+            
+            // إنشاء رمز تحقق (Checksum) لمنع تخمين الأكواد
+            const part2 = ((encodedTime % 9973) + 1000).toString(36).toUpperCase();
+
+            const finalSerial = `${part1}-${part2}`;
+            document.getElementById('serialOutput').innerText = finalSerial;
+
+            startCountdown(300); // عداد تنازلي 5 دقائق (300 ثانية)
+        }
+
+        function startCountdown(seconds) {
+            clearInterval(timerInterval);
+            let remaining = seconds;
+            const countdownEl = document.getElementById('countdown');
+
+            timerInterval = setInterval(() => {
+                const mins = Math.floor(remaining / 60);
+                const secs = remaining % 60;
+                countdownEl.innerText = `صلاحية هذا الكود للتفعيل تنتهي خلال: ${mins}:${secs < 10 ? '0' : ''}${secs}`;
+                
+                if (remaining <= 0) {
+                    clearInterval(timerInterval);
+                    countdownEl.innerText = "⚠️ انتهت صلاحية هذا الكود، قم بتوليد كود جديد!";
+                    countdownEl.style.color = "#ef4444";
+                }
+                remaining--;
+            }, 1000);
+        }
+
+        function copySerial() {
+            const text = document.getElementById('serialOutput').innerText;
+            if (text === "اضغط توليد") return;
+            navigator.clipboard.writeText(text);
+            alert("تم نسخ الكود بنجاح: " + text);
+        }
+
+        // توليد كود تلقائياً بمجرد فتح الصفحة
+        generateSerial();
+    </script>
+</body>
+</html>

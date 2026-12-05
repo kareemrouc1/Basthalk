@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090e1a">
+  <title>بسطهالك | الرئيسية - اختر مدرسك</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #090e1a;
+      --bg-surface: #111827;
+      --bg-card: #151f32;
+      --bg-card-hover: #1b2840;
+      --ink: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #e5a93c;
+      --accent-hover: #f5b949;
+      --accent-soft: rgba(229, 169, 60, 0.12);
+      --telegram: #24A1DE;
+      --success: #22c55e;
+      --success-soft: rgba(34, 197, 94, 0.12);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.12);
+      --line: #22304a;
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg-page);
+      color: var(--ink);
+      font-family: "Tajawal", "Segoe UI", Tahoma, sans-serif;
+      line-height: 1.75;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ===== Navbar ===== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(9, 14, 26, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+
+    .mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .brand:hover .mark {
+      border-color: rgba(229, 169, 60, 0.45);
+      transform: translateY(-1px);
+    }
+
+    .mark svg { width: 24px; height: 24px; }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sub-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--success-soft);
+      border: 1px solid rgba(34, 197, 94, 0.32);
+      color: #4ade80;
+      font-size: 0.86rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .sub-pill .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 8px rgba(74, 222, 128, 0.65);
+    }
+
+    /* ===== Buttons ===== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      font: inherit;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .btn-logout {
+      background: var(--danger-soft);
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.28);
+    }
+
+    .btn-logout:hover {
+      background: rgba(239, 68, 68, 0.2);
+      color: #fff;
+      border-color: rgba(239, 68, 68, 0.45);
+    }
+
+    /* ===== Search & Filter Hero ===== */
+    .search-hero {
+      padding: 48px 0 38px;
+      background:
+        radial-gradient(ellipse 70% 55% at 50% 0%, rgba(229, 169, 60, 0.12) 0%, transparent 72%),
+        var(--bg-page);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-top {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 28px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 15px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(229, 169, 60, 0.28);
+      color: var(--accent);
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .hero-top h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.65rem, 3.6vw, 2.35rem);
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .hero-top h1 span { color: var(--accent); }
+
+    .hero-top p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    /* Search Bar */
+    .search-box-wrap {
+      max-width: 680px;
+      margin: 0 auto 26px;
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 56px;
+      padding: 0 52px 0 46px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: var(--bg-card);
+      color: var(--ink);
+      font: inherit;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .search-input::placeholder { color: var(--muted); }
+
+    .search-input:focus {
+      background: var(--bg-card-hover);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(229, 169, 60, 0.14);
+    }
+
+    .search-icon {
+      position: absolute;
+      right: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--accent);
+      pointer-events: none;
+    }
+
+    .clear-search {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: var(--bg-surface);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: none;
+      place-items: center;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .clear-search.visible { display: grid; }
+    .clear-search:hover {
+      color: var(--ink);
+      background: var(--bg-card);
+      border-color: var(--accent);
+    }
+
+    /* Subject Filter Pills */
+    .subject-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .filter-btn {
+      padding: 9px 18px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font: inherit;
+      font-size: 0.93rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: rgba(229, 169, 60, 0.45);
+      color: var(--ink);
+      background: var(--bg-card-hover);
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      color: #090e1a;
+      border-color: var(--accent);
+      box-shadow: 0 6px 16px rgba(229, 169, 60, 0.22);
+    }
+
+    /* ===== Subjects & Teachers Sections ===== */
+    main { padding: 48px 0 24px; }
+
+    .subject-block {
+      margin-bottom: 52px;
+    }
+
+    .subject-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .subject-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .subject-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(229, 169, 60, 0.28);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .subject-icon svg { width: 22px; height: 22px; }
+
+    .subject-header h2 {
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .teacher-count {
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* Teachers Grid */
+    .teachers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .teacher-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      text-decoration: none;
+      color: var(--ink);
+      transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .teacher-card:hover {
+      transform: translateY(-4px);
+      background: var(--bg-card-hover);
+      border-color: rgba(229, 169, 60, 0.52);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .teacher-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .avatar {
+      width: 54px;
+      height: 54px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, rgba(229, 169, 60, 0.22), rgba(229, 169, 60, 0.06));
+      border: 1px solid rgba(229, 169, 60, 0.35);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      font-size: 1.15rem;
+      font-weight: 800;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .teacher-info h3 {
+      margin: 0 0 4px;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .teacher-tag {
+      display: inline-block;
+      font-size: 0.82rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .teacher-desc {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.65;
+    }
+
+    .teacher-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .teacher-card:hover .teacher-footer svg {
+      transform: translateX(-4px);
+    }
+
+    .teacher-footer svg {
+      width: 18px;
+      height: 18px;
+      transition: transform 0.2s ease;
+    }
+
+    /* Empty Search State */
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 56px 24px;
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      margin-bottom: 44px;
+    }
+
+    .empty-state h3 {
+      margin: 0 0 8px;
+      font-size: 1.3rem;
+      color: var(--ink);
+    }
+
+    .empty-state p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    /* ===== Request Teacher Banner ===== */
+    .request-teacher-wrap {
+      margin-bottom: 56px;
+    }
+
+    .request-teacher-box {
+      background: linear-gradient(135deg, var(--bg-card) 0%, rgba(36, 161, 222, 0.09) 100%);
+      border: 1px solid rgba(36, 161, 222, 0.32);
+      border-radius: var(--radius);
+      padding: 28px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .request-teacher-content h3 {
+      margin: 0 0 6px;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .request-teacher-content p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .request-teacher-content p strong {
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .btn-telegram {
+      background: var(--telegram);
+      color: #fff;
+      padding: 12px 22px;
+      border-radius: 14px;
+      font-size: 0.96rem;
+      box-shadow: 0 8px 20px rgba(36, 161, 222, 0.25);
+      flex-shrink: 0;
+    }
+
+    .btn-telegram:hover {
+      background: #1f8ec4;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(36, 161, 222, 0.35);
+    }
+
+    /* ===== Footer ===== */
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    footer p { margin: 0; }
+
+    @media (max-width: 640px) {
+      .container { padding: 0 16px; }
+      .sub-pill { padding: 6px 11px; font-size: 0.8rem; }
+      .nav { height: 66px; gap: 10px; }
+      .brand { font-size: 1.2rem; gap: 9px; }
+      .mark { width: 38px; height: 38px; }
+      .btn-logout { padding: 8px 11px; font-size: 0.82rem; }
+      .search-hero { padding: 34px 0 28px; }
+      .search-input { height: 52px; font-size: 0.95rem; }
+      .subject-header h2 { font-size: 1.22rem; }
+      .request-teacher-box { padding: 22px 18px; text-align: center; justify-content: center; }
+      .btn-telegram { width: 100%; }
+    }
+  </style>
+
+  <script>
+    // كود التحقق الفوري قبل تحميل محتوى الصفحة
+    (function checkAccess() {
+      const SECRET_KEY = 7391824;
+      const ONE_MONTH_MS = 30 * 24 * 60 * 60 * 1000;
+      const savedData = localStorage.getItem('vip_access_data');
+
+      if (!savedData) {
+        window.location.replace('login.html');
+        return;
+      }
+
+      try {
+        const parsed = JSON.parse(savedData);
+        const now = Date.now();
+        const expectedSignature = btoa((parsed.activatedAt ^ SECRET_KEY).toString());
+
+        if (parsed.signature !== expectedSignature) {
+          throw new Error("تلاعب بالبيانات");
+        }
+
+        if (now - parsed.activatedAt > ONE_MONTH_MS) {
+          alert("انتهت صلاحية اشتراكك (مر شهر على التفعيل). يرجى إدخال كود جديد.");
+          localStorage.removeItem('vip_access_data');
+          window.location.replace('login.html');
+          return;
+        }
+
+        window.remainingDays = Math.ceil((ONE_MONTH_MS - (now - parsed.activatedAt)) / (1000 * 60 * 60 * 24));
+      } catch (e) {
+        localStorage.removeItem('vip_access_data');
+        window.location.replace('login.html');
+      }
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- الهيدر العلوي -->
+  <header>
+    <div class="container nav">
+      <a href="home.html" class="brand" aria-label="بسطهالك">
+        <span class="mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M5 8.5C9.2 7.2 12.9 8 16 10.7C19.1 8 22.8 7.2 27 8.5V23.2C22.8 21.9 19.1 22.7 16 25.4C12.9 22.7 9.2 21.9 5 23.2V8.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M16 11V25" stroke="#e5a93c" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M8.5 12.2C10.8 12 12.6 12.5 14 13.5M23.5 12.2C21.2 12 19.4 12.5 18 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>بسطهالك</span>
+      </a>
+
+      <div class="nav-actions">
+        <div class="sub-pill" id="subStatus">
+          <span class="dot"></span>
+          <span>متبقي <strong id="daysCount">--</strong> يوم</span>
+        </div>
+        <a href="sitting.html" class="btn btn-logout">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l-.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+          <span>الإعدادات</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- قسم البحث والفلترة -->
+  <section class="search-hero">
+    <div class="container">
+      <div class="hero-top">
+        <div class="badge">الثانوية العامة والبكالوريا المصرية</div>
+        <h1>اختر <span>مادتك ومدرسك</span> وابدأ مذاكرة فوراً</h1>
+        <p>ابحث باسم المدرس أو المادة للوصول السريع لجميع الشروحات والملفات والاختبارات.</p>
+      </div>
+
+      <!-- شريط البحث الداخلي -->
+      <div class="search-box-wrap">
+        <svg class="search-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input
+          type="text"
+          id="searchInput"
+          class="search-input"
+          placeholder="ابحث عن مدرس (مثال: محمد صلاح، عبد المعبود، خالد صقر، الجوهري...)"
+          autocomplete="off"
+        >
+        <button type="button" id="clearSearch" class="clear-search" aria-label="مسح البحث">✕</button>
+      </div>
+
+      <!-- أزرار فلترة المواد -->
+      <div class="subject-nav" id="subjectFilters">
+        <button type="button" class="filter-btn active" data-filter="all">كل المواد</button>
+        <button type="button" class="filter-btn" data-filter="arabic">اللغة العربية</button>
+        <button type="button" class="filter-btn" data-filter="english">اللغة الإنجليزية</button>
+        <button type="button" class="filter-btn" data-filter="physics">الفيزياء</button>
+        <button type="button" class="filter-btn" data-filter="chemistry">الكيمياء</button>
+        <button type="button" class="filter-btn" data-filter="biology">الأحياء</button>
+        <button type="button" class="filter-btn" data-filter="math">الرياضيات</button>
+        <button type="button" class="filter-btn" data-filter="history">التاريخ</button>
+        <button type="button" class="filter-btn" data-filter="geography">الجغرافيا</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- محتوى الأقسام والمدرسين -->
+  <main class="container" id="subjectsContainer"></main>
+
+  <div class="container">
+    <div class="empty-state" id="emptyState">
+      <h3>مفيش نتائج مطابقة لبحثك</h3>
+      <p>جرب تكتب اسم المدرس أو المادة بطريقة تانية، أو اختار "كل المواد".</p>
+    </div>
+  </div>
+
+  <!-- قسم طلب مدرس على التليجرام -->
+  <section class="container request-teacher-wrap">
+    <div class="request-teacher-box">
+      <div class="request-teacher-content">
+        <h3>مش لاقي مدرس انت عاوزه ؟</h3>
+        <p>ابعتلنا على بوت التلجرام دا .. لو وصلنا لأكتر من خمسين طلب لنفس المدرس <strong>50+</strong> هنحطه في المنصة</p>
+      </div>
+      <a href="https://t.me/YOUR_BOT_USERNAME" target="_blank" rel="noopener noreferrer" class="btn btn-telegram">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+        </svg>
+        <span>اطلب المدرس عبر بوت التلجرام</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- الفوتر -->
+  <footer>
+    <div class="container">
+      <p>منصة بسطهالك التعليمية — كل مدرسين الثانوية العامة والبكالوريا في مكان واحد</p>
+    </div>
+  </footer>
+
+  <script>
+    // عرض الأيام المتبقية
+    document.getElementById('daysCount').textContent = window.remainingDays || 30;
+
+    // قاعدة بيانات المواد وأشهر المدرسين في مصر (ثانوية عامة وبكالوريا)
+    // المسار يفتح: teachers/<folder>/index.html
+    const subjectsData = [
+      {
+        id: "arabic",
+        name: "اللغة العربية",
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`,
+        teachers: [
+          { name: "أ. محمد صلاح", folder: "mohamed-salah", img: "mohamed-salah.webp", title: "بسطتهالك - لغة عربية", desc: "شرح مبسط للنحو والأدب والبلاغة للثانوية العامة والبكالوريا." },
+          { name: "أ. رضا الفاروق", folder: "reda-elfarouk", img: "reda-elfarouk.webp", title: "اللواء في اللغة العربية", desc: "تأسيس وحل شامل على جميع فروع اللغة العربية." },
+          { name: "أ. عبدالله الشهاوي", folder: "abdullah-elshahawy", img: "abdullah-elshahawy.webp", title: "أستاذ اللغة العربية", desc: "شرح وتدريبات مكثفة بنظام الثانوية الحديثة." },
+          { name: "أ. وليد محسن", folder: "walid-mohsen", img: "walid-mohsen.webp", title: "أستاذ اللغة العربية", desc: "تبسيط النحو والنصوص المتحررة بأسلوب تفاعلي." },
+          { name: "أ. محمد السخاوي", folder: "mohamed-elsakhawy", img: "mohamed-elsakhawy.webp", title: "أستاذ اللغة العربية", desc: "مراجعات وحل كتب خارجية وامتحانات شاملة." }
+        ]
+      },
+      {
+        id: "english",
+        name: "اللغة الإنجليزية",
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`,
+        teachers: [
+          { name: "مستر انجلشاوي", folder: "englishawy", img: "englishawy.webp", title: "اللغة الإنجليزية", desc: "شرح الجرامر والكلمات والمهارات بطريقة ممتعة ومبسطة." },
+          { name: "مستر شريف المصري", folder: "sherif-elmasry", img: "sherif-elmasry.webp", title: "خبير اللغة الإنجليزية", desc: "شرح منهج الثانوية العامة والبكالوريا والتدريب على القطع والترجمة." },
+          { name: "مستر عمرو رجب", folder: "amr-ragab", img: "amr-ragab.webp", title: "أستاذ اللغة الإنجليزية", desc: "تأسيس شامل وحل مكثف على أسئلة الامتحانات." },
+          { name: "مستر محمد أيمن", folder: "mohamed-ayman-en", img: "mohamed-ayman-en.webp", title: "أستاذ اللغة الإنجليزية", desc: "شرح الوحدات كاملة مع اختبارات دورية." }
+        ]
+      },
+      {
+        id: "physics",
+        name: "الفيزياء",
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(45 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-45 12 12)"/></svg>`,
+        teachers: [
+          { name: "م. محمد عبد المعبود", folder: "mohamed-abdelmaaboud", img: "mohamed-abdelmaaboud.webp", title: "رائد الفيزياء", desc: "شرح تفصيلي للفيزياء الكهربية والحديثة وحل أصعب الأفكار." },
+          { name: "م. محمود مجدي", folder: "mahmoud-magdy", img: "mahmoud-magdy.webp", title: "أستاذ الفيزياء", desc: "تبسيط قوانين الفيزياء والتدريب على أفكار النظام الجديد." },
+          { name: "د. كيرلس", folder: "dr-kirollos", img: "dr-kirollos.webp", title: "أستاذ الفيزياء", desc: "شرح وحل شامل لجميع الكتب الخارجية والامتحانات." },
+          { name: "م. حسام خليل", folder: "hossam-khalil", img: "hossam-khalil.webp", title: "أستاذ الفيزياء", desc: "تأسيس رياضي وفيزيائي متكامل للثانوية العامة والبكالوريا." }
+        ]
+      },
+      {
+        id: "chemistry",
+        name: "الكيمياء",
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 2v7.31"/><path d="M14 9.3V1.99"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/></svg>`,
+        teachers: [
+          { name: "أ. خالد صقر", folder: "khaled-sakr", img: "khaled-sakr.webp", title: "أستاذ الكيمياء", desc: "شرح مبسط للكيمياء غير العضوية والعضوية مع حل مكثف." },
+          { name: "أ. محمد عبد الجواد", folder: "mohamed-abdelgawad", img: "mohamed-abdelgawad.webp", title: "أستاذ الكيمياء", desc: "ربط أفكار المنهج وتدريبات شاملة على مستويات التفكير العليا." },
+          { name: "أ. عمرو الصيفي", folder: "amr-elsaify", img: "amr-elsaify.webp", title: "أستاذ الكيمياء", desc: "تبسيط المعادلات والكيمياء العضوية للثانوية العامة والبكالوريا." },
+          { name: "د. عبد الله حبشي", folder: "abdullah-habashy", img: "abdullah-habashy.webp", title: "أستاذ الكيمياء", desc: "شرح تفصيلي وحل نماذج امتحانات الوزارة." }
+        ]
+      },
+      {
+        id: "biology",
+        name: "الأحياء",
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
+        teachers: [
+          { name: "د. أحمد الجوهري", folder: "ahmed-elgohary", img: "ahmed-elgohary.webp", title: "أستاذ الأحياء", desc: "شرح ممتع بالرسومات التوضيحية وربط أجزاء المنهج." },
+          { name: "د. محمد أيمن", folder: "mohamed-ayman-bio", img: "mohamed-ayman-bio.webp", title: "أستاذ الأحياء", desc: "تحليل دقيق للرسومات البيانية وأفكار النظام الحديث." },
+          { name: "د. سامح أحمد", folder: "sameh-ahmed", img: "sameh-ahmed.webp", title: "أستاذ الأحياء", desc: "شرح مبسط وحل شامل للثانوية العامة والبكالوريا." },
+          { name: "د. حسام عيسى", folder: "hossam-issa", img: "hossam-issa.webp", title: "أستاذ الأحياء", desc: "تدريبات مكثفة على الدعامة والحركة والبيولوجيا الجزيئية." }
+        ]
+      },
+      {
+        id: "math",
+        name: "الرياضيات",
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>`,
+        teachers: [
+          { name: "أ. أحمد الفواخري", folder: "ahmed-elfawakhry", img: "ahmed-elfawakhry.webp", title: "ذاكرلي رياضيات", desc: "شرح مبسط للجبر والهندسة والتفاضل والتكامل." },
+          { name: "أ. لطفي زهران", folder: "lotfy-zahran", img: "lotfy-zahran.webp", title: "أستاذ الرياضيات", desc: "تأسيس وحل مسائل مستويات عليا لطلاب علمي رياضة والبكالوريا." },
+          { name: "أ. أسامة سعد الله", folder: "osama-saadallah", img: "osama-saadallah.webp", title: "أستاذ الرياضيات", desc: "شرح تفصيلي لجميع فروع الرياضيات البحتة والتطبيقية." },
+          { name: "أ. سعد عبد الموجود", folder: "saad-abdelmawgoud", img: "saad-abdelmawgoud.webp", title: "أستاذ الرياضيات", desc: "مراجعات نهائية وحل نماذج امتحانات شاملة." }
+        ]
+      },
+      {
+        id: "history",
+        name: "التاريخ",
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
+        teachers: [
+          { name: "أ. أحمد عادل", folder: "ahmed-adel", img: "ahmed-adel.webp", title: "أستاذ التاريخ", desc: "ربط الأحداث التاريخية وتحليل النصوص والخرائط." },
+          { name: "أ. جمعة السيد (القيصر)", folder: "gomaa-elsayed", img: "gomaa-elsayed.webp", title: "منصة القيصر", desc: "شرح منظم للتاريخ للثانوية العامة والبكالوريا مع تدريبات شاملة." },
+          { name: "أ. إسلام الصعيدي", folder: "islam-elsaidy-hist", img: "islam-elsaidy-hist.webp", title: "أستاذ التاريخ", desc: "تبسيط الفصول التاريخية وحل أسئلة الاستنتاج والربط." }
+        ]
+      },
+      {
+        id: "geography",
+        name: "الجغرافيا",
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>`,
+        teachers: [
+          { name: "أ. إسلام الصعيدي", folder: "islam-elsaidy", img: "islam-elsaidy.webp", title: "أستاذ الجغرافيا", desc: "شرح الجغرافيا السياسية وتحليل الخرائط بأسلوب مبسط." },
+          { name: "أ. جمعة السيد (القيصر)", folder: "gomaa-elsayed-geo", img: "gomaa-elsayed-geo.webp", title: "منصة القيصر - جغرافيا", desc: "شرح تفصيلي للوحدات وحل تدريبات الخرائط والنظام الجديد." },
+          { name: "أ. أحمد أبو المجد", folder: "ahmed-aboelmagd", img: "ahmed-aboelmagd.webp", title: "أستاذ الجغرافيا", desc: "مراجعات شاملة وحل أسئلة مستويات التفكير العليا." }
+        ]
+      }
+    ];
+
+    const container = document.getElementById('subjectsContainer');
+    const searchInput = document.getElementById('searchInput');
+    const clearSearchBtn = document.getElementById('clearSearch');
+    const emptyState = document.getElementById('emptyState');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+
+    let currentFilter = 'all';
+
+    // توليد الحروف الأولى للأفاتار كبديل عند تعذر تحميل الصورة
+    function getInitials(name) {
+      const clean = name.replace(/^(أ\.|م\.|د\.|مستر)\s*/g, '').trim();
+      const parts = clean.split(/\s+/);
+      return parts.length >= 2 ? `${parts[0][0]} ${parts[1][0]}` : clean.slice(0, 2);
+    }
+
+    function formatTeacherCount(count) {
+      if (count === 1) return 'مدرس واحد';
+      if (count === 2) return 'مدرسان';
+      return `${count} مدرسين`;
+    }
+
+    function escapeHtml(text) {
+      return String(text)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // توحيد الحروف العربية لتسهيل البحث (أ، إ، آ -> ا / ة -> ه / ي -> ى)
+    function normalizeArabic(text) {
+      return text
+        .toLowerCase()
+        .replace(/[أإآ]/g, 'ا')
+        .replace(/ة/g, 'ه')
+        .replace(/ى/g, 'ي')
+        .trim();
+    }
+
+    function renderSubjects() {
+      const query = normalizeArabic(searchInput.value);
+      container.innerHTML = '';
+      let totalVisibleSubjects = 0;
+
+      subjectsData.forEach(subject => {
+        if (currentFilter !== 'all' && subject.id !== currentFilter) return;
+
+        const filteredTeachers = subject.teachers.filter(teacher => {
+          if (!query) return true;
+          const haystack = normalizeArabic(
+            `${teacher.name} ${teacher.title} ${teacher.desc} ${subject.name}`
+          );
+          return haystack.includes(query);
+        });
+
+        if (filteredTeachers.length === 0) return;
+
+        totalVisibleSubjects++;
+
+        const section = document.createElement('section');
+        section.className = 'subject-block';
+        section.id = `subject-${subject.id}`;
+
+        const cardsHTML = filteredTeachers.map(teacher => {
+          const safeName = escapeHtml(teacher.name);
+          const safeTitle = escapeHtml(teacher.title);
+          const safeDesc = escapeHtml(teacher.desc);
+          const initials = escapeHtml(getInitials(teacher.name));
+
+          return `
+            <a href="teachers/${teacher.folder}/index.html" class="teacher-card">
+              <div>
+                <div class="teacher-top">
+                  <div class="avatar">
+                    <img
+                      src="picture/${teacher.img}"
+                      alt="${safeName}"
+                      loading="lazy"
+                      onerror="this.parentElement.textContent='${initials}'"
+                    >
+                  </div>
+                  <div class="teacher-info">
+                    <h3>${safeName}</h3>
+                    <span class="teacher-tag">${safeTitle}</span>
+                  </div>
+                </div>
+                <p class="teacher-desc">${safeDesc}</p>
+              </div>
+              <div class="teacher-footer">
+                <span>دخول صفحة المدرس</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+              </div>
+            </a>
+          `;
+        }).join('');
+
+        section.innerHTML = `
+          <div class="subject-header">
+            <div class="subject-title-wrap">
+              <div class="subject-icon">${subject.icon}</div>
+              <h2>قسم ${escapeHtml(subject.name)}</h2>
+            </div>
+            <span class="teacher-count">${formatTeacherCount(filteredTeachers.length)}</span>
+          </div>
+          <div class="teachers-grid">
+            ${cardsHTML}
+          </div>
+        `;
+
+        container.appendChild(section);
+      });
+
+      emptyState.style.display = totalVisibleSubjects === 0 ? 'block' : 'none';
+    }
+
+    // أحداث البحث
+    searchInput.addEventListener('input', () => {
+      clearSearchBtn.classList.toggle('visible', searchInput.value.length > 0);
+      renderSubjects();
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      clearSearchBtn.classList.remove('visible');
+      searchInput.focus();
+      renderSubjects();
+    });
+
+    // أحداث أزرار المواد
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        renderSubjects();
+      });
+    });
+
+    // التشغيل الأولي
+    renderSubjects();
+  </script>
+</body>
+</html>

@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090e1a">
+  <title>بسطهالك | كل مدرسين الثانوية في مكان واحد</title>
+  <style>
+    :root {
+      --bg-page: #090e1a;
+      --bg-surface: #111827;
+      --bg-card: #162033;
+      --bg-card-hover: #1c2942;
+      --ink: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #e5a93c;
+      --accent-hover: #f5b949;
+      --accent-soft: rgba(229, 169, 60, 0.12);
+      --telegram: #24A1DE;
+      --line: #233048;
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg-page);
+      color: var(--ink);
+      font-family: "Tajawal", "Segoe UI", Tahoma, sans-serif;
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ===== Navbar ===== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(9, 14, 26, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      color: var(--ink);
+    }
+
+    .mark svg { width: 24px; height: 24px; }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* ===== Buttons ===== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 12px;
+      font: inherit;
+      font-weight: 700;
+      font-size: .96rem;
+      text-decoration: none;
+      transition: all .2s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #090e1a;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-telegram {
+      background: rgba(36, 161, 222, 0.14);
+      color: #5bc4f7;
+      border: 1px solid rgba(36, 161, 222, 0.35);
+    }
+
+    .btn-telegram:hover {
+      background: rgba(36, 161, 222, 0.25);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    /* ===== Hero Section ===== */
+    .hero {
+      padding: 64px 0 56px;
+      background: radial-gradient(circle at 50% 0%, rgba(229, 169, 60, 0.09) 0%, transparent 65%);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(229, 169, 60, 0.3);
+      color: var(--accent);
+      font-size: .88rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      margin: 0 0 18px;
+      font-size: clamp(1.85rem, 4vw, 2.75rem);
+      line-height: 1.35;
+      font-weight: 800;
+    }
+
+    .hero h1 span { color: var(--accent); }
+
+    .hero-desc {
+      margin: 0 0 28px;
+      color: var(--muted);
+      font-size: 1.08rem;
+      line-height: 1.9;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .hero-buttons .btn {
+      padding: 14px 28px;
+      font-size: 1.02rem;
+    }
+
+    /* Price Card inside Hero */
+    .price-card {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 32px 26px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, .4);
+      text-align: center;
+    }
+
+    .price-card .tag {
+      color: var(--muted);
+      font-size: .95rem;
+      font-weight: 700;
+    }
+
+    .price-amount {
+      margin: 12px 0;
+      font-size: 3rem;
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 1.1;
+    }
+
+    .price-amount small {
+      font-size: 1.05rem;
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .price-list {
+      list-style: none;
+      padding: 0;
+      margin: 22px 0 26px;
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .price-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: .96rem;
+      color: var(--ink);
+    }
+
+    .price-list svg {
+      width: 20px;
+      height: 20px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* ===== Sections General ===== */
+    section { padding: 64px 0; }
+
+    .section-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 44px;
+    }
+
+    .section-head h2 {
+      margin: 0 0 12px;
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      color: var(--ink);
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    /* ===== Story & Why Grid ===== */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      transition: transform .2s ease, border-color .2s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(229, 169, 60, 0.45);
+    }
+
+    .icon-box {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      margin-bottom: 18px;
+    }
+
+    .icon-box svg { width: 26px; height: 26px; }
+
+    .feature-card h3 {
+      margin: 0 0 10px;
+      font-size: 1.2rem;
+      color: var(--ink);
+    }
+
+    .feature-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .96rem;
+      line-height: 1.85;
+    }
+
+    /* ===== Subjects Section ===== */
+    .subjects-section {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .subjects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 16px;
+    }
+
+    .subject-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--ink);
+    }
+
+    .subject-pill svg {
+      width: 22px;
+      height: 22px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* ===== Telegram CTA Banner ===== */
+    .telegram-banner {
+      background: linear-gradient(135deg, #132238 0%, #0f1b2e 100%);
+      border: 1px solid rgba(36, 161, 222, 0.35);
+      border-radius: 22px;
+      padding: 38px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .telegram-info { max-width: 640px; }
+
+    .telegram-info h2 {
+      margin: 0 0 10px;
+      font-size: 1.55rem;
+      color: #fff;
+    }
+
+    .telegram-info p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    /* ===== Footer ===== */
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: .92rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .cards-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 520px) {
+      .nav-actions .btn-telegram { display: none; }
+      .hero { padding: 42px 0; }
+      .telegram-banner { padding: 28px 20px; }
+    }
+  </style>
+
+  <script>
+    (function checkLogin() {
+      const SECRET_KEY = 7391824;
+      const ONE_MONTH_MS = 30 * 24 * 60 * 60 * 1000;
+      const savedData = localStorage.getItem("vip_access_data");
+
+      if (!savedData) return;
+
+      try {
+        const data = JSON.parse(savedData);
+        const validSignature =
+          data.signature === btoa((data.activatedAt ^ SECRET_KEY).toString());
+        const validDate =
+          Number.isFinite(data.activatedAt) &&
+          Date.now() >= data.activatedAt &&
+          Date.now() - data.activatedAt <= ONE_MONTH_MS;
+
+        if (validSignature && validDate) {
+          window.location.replace("home.html");
+        } else {
+          localStorage.removeItem("vip_access_data");
+        }
+      } catch (error) {
+        localStorage.removeItem("vip_access_data");
+      }
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- الهيدر العلوي -->
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand" aria-label="بسطهالك">
+        <span class="mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M5 8.5C9.2 7.2 12.9 8 16 10.7C19.1 8 22.8 7.2 27 8.5V23.2C22.8 21.9 19.1 22.7 16 25.4C12.9 22.7 9.2 21.9 5 23.2V8.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M16 11V25" stroke="#e5a93c" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M8.5 12.2C10.8 12 12.6 12.5 14 13.5M23.5 12.2C21.2 12 19.4 12.5 18 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>بسطهالك</span>
+      </a>
+
+      <div class="nav-actions">
+        <!-- حط لينك قناة التليجرام مكان # -->
+        <a href="#" target="_blank" rel="noopener" class="btn btn-telegram">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+          قناة التليجرام
+        </a>
+        <a href="login.html" class="btn btn-primary">تسجيل الدخول</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- القسم الرئيسي (Hero) -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="badge">من طلاب الثانوية.. لطلاب الثانوية</div>
+        <h1>أهلاً بيك في <span>بسطهالك</span>.. كل مدرسين الثانوية في مكان واحد!</h1>
+        <p class="hero-desc">
+          إحنا عملنا المنصة دي يا شباب علشانكو إنتو! أيوه، لقينا فعلاً إن أسعار المدرسين بقت عالية أوي، وفي ناس مش بتقدر تدفع الفلوس دي، فحلّينا المشكلة دي علشانكو وجمعنالكو كل المدرسين المشهورين في مكان واحد.
+        </p>
+        <div class="hero-buttons">
+          <a href="login.html" class="btn btn-primary">
+            ادخل المنصة وابدأ مذاكرة
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          </a>
+          <a href="#story" class="btn btn-telegram">اعرف حكايتنا الأول</a>
+        </div>
+      </div>
+
+      <!-- كارت الاشتراك -->
+      <div class="price-card">
+        <span class="tag">اشتراك واحد شامل كل حاجة</span>
+        <div class="price-amount">200 <small>جنيه / شهرياً</small></div>
+        <ul class="price-list">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            كل المدرسين المشهورين في كل المواد
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            كل الفيديوهات والشروحات كاملة
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            الاختبارات والملفات بتاعة كل مدرس
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            شامل المواد العلمية والأدبية واللغات
+          </li>
+        </ul>
+        <a href="login.html" class="btn btn-primary" style="width: 100%;">سجّل دخولك دلوقتي</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- قسم حكايتنا ولي عملنا المنصة -->
+  <section id="story">
+    <div class="container">
+      <div class="section-head">
+        <h2>إحنا مين؟ ولي عملنا المنصة بالشكل ده؟</h2>
+        <p>إحنا مجموعة كنا طلاب زيكو وعدّينا بالثانوية، وفاهمين كويس إن الخطوة دي هتفرق مع ناس كتير جامد.</p>
+      </div>
+
+      <div class="cards-grid">
+        <!-- كارت 1 -->
+        <div class="feature-card">
+          <div class="icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <h3>حلّينا مشكلة الأسعار العالية</h3>
+          <p>
+            بدل ما تشترك مع كل مدرس لوحده وتدفع مبالغ كبيرة كل شهر، جمعنالك كل المدرسين المشهورين في منصة واحدة وبسعر رمزي يقدر عليه الكل.
+          </p>
+        </div>
+
+        <!-- كارت 2 -->
+        <div class="feature-card">
+          <div class="icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/>
+            </svg>
+          </div>
+          <h3>طب ليه مخليتوهاش ببلاش؟</h3>
+          <p>
+            إحنا تقريباً مخلينها ببلاش والله! بس الـ 200 جنيه دي يدوب بتغطي تكاليف السيرفرات، والبنية التحتية، وحاجات تقنية في البرمجة عشان المنصة تفضل شغالة معاك بأعلى جودة من غير تقطيع.
+          </p>
+        </div>
+
+        <!-- كارت 3 -->
+        <div class="feature-card">
+          <div class="icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+            </svg>
+          </div>
+          <h3>محتوى كامل مش ناقصه حاجة</h3>
+          <p>
+            مش مجرد فيديوهات بس؛ معاك الشرح كامل، والاختبارات بتاعة المدرسين، وكل المحتوى اللي محتاجه عشان تلمّ المنهج وتقفل موادك.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- قسم المواد -->
+  <section class="subjects-section">
+    <div class="container">
+      <div class="section-head">
+        <h2>كل المواد في اشتراك واحد</h2>
+        <p>سواء كنت علمي علوم، علمي رياضة، أو أدبي.. هتلاقي كل مدرسينك هنا.</p>
+      </div>
+
+      <div class="subjects-grid">
+        <div class="subject-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          اللغة العربية
+        </div>
+        <div class="subject-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          اللغة الإنجليزية
+        </div>
+        <div class="subject-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 2v7.31"/><path d="M14 9.3V1.99"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/></svg>
+          الكيمياء والفيزياء
+        </div>
+        <div class="subject-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+          الرياضيات
+        </div>
+        <div class="subject-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          الأحياء والجيولوجيا
+        </div>
+        <div class="subject-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+          المواد الأدبية واللغات
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- بانر التليجرام -->
+  <section>
+    <div class="container">
+      <div class="telegram-banner">
+        <div class="telegram-info">
+          <h2>لازم تشتركوا في قناة التليجرام بتاعتنا!</h2>
+          <p>
+            بننزل عليها كل أخبار المنصة أول بأول، والتحديثات الجديدة، والمواعيد المهمة.. فاشترك فيها عشان ميفوتكش أي حاجة، وشكراً يا شباب!
+          </p>
+        </div>
+        <!-- حط لينك قناة التليجرام مكان # -->
+        <a href="#" target="_blank" rel="noopener" class="btn btn-telegram" style="padding: 15px 28px; font-size: 1.05rem;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+          انضم لقناة التليجرام دلوقتي
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- الفوتر -->
+  <footer>
+    <div class="container">
+      <p>منصة بسطهالك التعليمية — معمولة بحب لطلاب الثانوية العامة</p>
+    </div>
+  </footer>
+
+</body>
+</html>

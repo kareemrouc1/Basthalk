@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090e1a">
+  <title>تسجيل الدخول - بسطهالك</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg-page: #090e1a;
+      --bg-surface: #111827;
+      --bg-card: #162033;
+      --bg-input: #0e1626;
+      --ink: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #e5a93c;
+      --accent-hover: #f5b949;
+      --accent-soft: rgba(229, 169, 60, 0.12);
+      --telegram: #24A1DE;
+      --telegram-hover: #35b0eb;
+      --line: #233048;
+      --danger-bg: rgba(239, 68, 68, 0.12);
+      --danger-border: rgba(239, 68, 68, 0.35);
+      --danger-ink: #fca5a5;
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 28px 20px;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-page);
+      background-image: radial-gradient(circle at 50% 0%, rgba(229, 169, 60, 0.08) 0%, transparent 60%);
+      color: var(--ink);
+      font-family: "Tajawal", "Segoe UI", Tahoma, sans-serif;
+      line-height: 1.75;
+    }
+
+    .page-wrap {
+      width: 100%;
+      max-width: 1060px;
+      margin: auto;
+    }
+
+    /* ===== Top Bar ===== */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--ink);
+      font-size: 1.4rem;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 42px;
+      color: var(--ink);
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+
+    .brand-mark svg { width: 24px; height: 24px; }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 11px;
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .92rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all .2s ease;
+    }
+
+    .back-link:hover {
+      color: var(--ink);
+      border-color: rgba(229, 169, 60, 0.4);
+    }
+
+    /* ===== Main Two-Column Layout ===== */
+    .login-layout {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, .38);
+    }
+
+    /* ===== Activation Box ===== */
+    .auth-card {
+      border-top: 4px solid var(--accent);
+      text-align: center;
+    }
+
+    .auth-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(229, 169, 60, 0.3);
+      color: var(--accent);
+      font-size: .84rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .auth-card h1 {
+      margin: 0 0 10px;
+      color: var(--ink);
+      font-size: 1.65rem;
+      font-weight: 800;
+    }
+
+    .auth-card .subtitle {
+      margin: 0 0 24px;
+      color: var(--muted);
+      font-size: .96rem;
+      line-height: 1.8;
+    }
+
+    input {
+      width: 100%;
+      min-height: 54px;
+      margin: 0 0 14px;
+      padding: 13px 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      outline: none;
+      background: var(--bg-input);
+      color: var(--ink);
+      font: 700 1.05rem/1.4 "Tajawal", system-ui, sans-serif;
+      text-align: center;
+      letter-spacing: 2px;
+      transition: border-color .2s ease, box-shadow .2s ease;
+    }
+
+    input::placeholder {
+      color: #64748b;
+      font-weight: 500;
+      letter-spacing: 0;
+    }
+
+    input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(229, 169, 60, 0.16);
+    }
+
+    .btn-submit {
+      width: 100%;
+      min-height: 52px;
+      padding: 12px 20px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #090e1a;
+      font: 800 1.02rem/1.2 "Tajawal", system-ui, sans-serif;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background .2s ease, transform .2s ease;
+    }
+
+    .btn-submit:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+    }
+
+    .error {
+      display: none;
+      margin-top: 16px;
+      padding: 12px 14px;
+      border: 1px solid var(--danger-border);
+      border-radius: 11px;
+      background: var(--danger-bg);
+      color: var(--danger-ink);
+      font-size: .9rem;
+      line-height: 1.65;
+      text-align: right;
+    }
+
+    /* ===== Guide Steps Box ===== */
+    .guide-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 22px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .guide-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(229, 169, 60, 0.25);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      padding: 10px;
+    }
+
+    .guide-icon svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .guide-header h2 {
+      margin: 0 0 6px;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .guide-header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .94rem;
+    }
+
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 15px 16px;
+      border-radius: 14px;
+      background: var(--bg-surface);
+      border: 1px solid var(--line);
+    }
+
+    .step-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #090e1a;
+      font-weight: 900;
+      font-size: .95rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .step-body h3 {
+      margin: 0 0 5px;
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .step-body p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .94rem;
+      line-height: 1.85;
+    }
+
+    .highlight {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .bot-cta {
+      margin-top: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn-bot {
+      width: 100%;
+      min-height: 50px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      background: rgba(36, 161, 222, 0.16);
+      border: 1px solid rgba(36, 161, 222, 0.4);
+      color: #67caf9;
+      font: 800 1rem/1.2 "Tajawal", system-ui, sans-serif;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all .2s ease;
+    }
+
+    .btn-bot:hover {
+      background: rgba(36, 161, 222, 0.28);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    .wish-note {
+      margin: 6px 0 0;
+      text-align: center;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: .95rem;
+    }
+
+    @media (max-width: 900px) {
+      .login-layout { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      body { padding: 18px 14px; }
+      .card { padding: 24px 18px; border-radius: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-wrap">
+    <!-- الشريط العلوي -->
+    <div class="top-bar">
+      <a href="index.html" class="brand" aria-label="بسطهالك">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5 8.5C9.2 7.2 12.9 8 16 10.7C19.1 8 22.8 7.2 27 8.5V23.2C22.8 21.9 19.1 22.7 16 25.4C12.9 22.7 9.2 21.9 5 23.2V8.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M16 11V25" stroke="#e5a93c" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M8.5 12.2C10.8 12 12.6 12.5 14 13.5M23.5 12.2C21.2 12 19.4 12.5 18 13.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>بسطهالك</span>
+      </a>
+
+      <a href="index.html" class="back-link">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        الرجوع للصفحة الرئيسية
+      </a>
+    </div>
+
+    <div class="login-layout">
+      <!-- صندوق إدخال الكود وتفعيل الوصول -->
+      <div class="card auth-card">
+        <div class="auth-badge">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          تفعيل اشتراك المنصة
+        </div>
+        <h1>تفعيل الوصول</h1>
+        <p class="subtitle">أدخل الرقم التسلسلي (صالح لمدة 5 دقائق فقط من وقت إصداره)</p>
+
+        <input type="text" id="serialInput" placeholder="أدخل الكود هنا..." autocomplete="off">
+        <button class="btn-submit" onclick="verifySerial()">
+          دخول للمنصة
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        </button>
+        <div class="error" id="errorMsg"></div>
+      </div>
+
+      <!-- دليل الحصول على الكود -->
+      <div class="card">
+        <div class="guide-header">
+          <div class="guide-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M9.5 9.2a2.5 2.5 0 0 1 4.8.8c0 1.8-2.3 2.5-2.3 4"/>
+              <circle cx="12" cy="17.2" r="0.8" fill="currentColor" stroke="none"/>
+            </svg>
+          </div>
+          <div>
+            <h2>إزاي تاخد الكود بتاع دخولك للمنصة؟</h2>
+            <p>خطوات بسيطة وهتكون معاك الكود وتدخل تذاكر على طول.</p>
+          </div>
+        </div>
+
+        <div class="steps-list">
+          <div class="step-item">
+            <span class="step-num">1</span>
+            <div class="step-body">
+              <h3>أول حاجة: تواصل مع بوت التليجرام</h3>
+              <p>
+                هتتواصل مع بوت التليجرام ده وتبعتلو إنك عاوز تشترك. الرد عليك هيكون خلال <span class="highlight">24 ساعة</span>، وإحنا آسفين والله بس إحنا مشغولين جداً فمفيش عندنا وقت عشان كده ممكن نتأخر شوية، وأتمنى إنكو تراعوا كده يا أبطال.
+              </p>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <span class="step-num">2</span>
+            <div class="step-body">
+              <h3>تاني حاجة: حوّل الـ 200 جنيه فودافون كاش</h3>
+              <p>
+                البوت هيرد عليك برقم فودافون كاش، إنت تبعت <span class="highlight">200 جنيه</span> من عند أي محل عندكو أو من محفظتك.
+              </p>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <span class="step-num">3</span>
+            <div class="step-body">
+              <h3>تالت حاجة: ابعت سكرين شوت الفاتورة</h3>
+              <p>
+                تبعت <span class="highlight">سكرين شوت</span> (صورة للشاشة يعني) بالفاتورة اللي إنت دفعت بيها.
+              </p>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <span class="step-num">4</span>
+            <div class="step-body">
+              <h3>رابع حاجة: استلم الكود ودخّله خلال 5 دقايق</h3>
+              <p>
+                البوت هيرد عليك بكود التفعيل، وخلي بالك الكود شغال إنك تدخّله خلال <span class="highlight">5 دقايق بس</span>؛ إنت انسخ الكود وحطّه هنا وسجّل الدخول على طول.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bot-cta">
+          <!-- حط رابط بوت التليجرام مكان علامة # -->
+          <a href="#" target="_blank" rel="noopener" class="btn-bot">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+            تواصل مع بوت التليجرام للاشتراك
+          </a>
+          <p class="wish-note">وشكراً يا أبطال وبالتوفيق! 🌟</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SECRET_KEY = 7391824; // يجب أن يطابق المفتاح في makepw و home[span_1](start_span)[span_1](end_span)
+    const FIVE_MINUTES_SEC = 5 * 60; // 300 ثانية[span_2](start_span)[span_2](end_span)
+
+    function verifySerial() {
+      const input = document.getElementById('serialInput').value.trim();
+      const errorBox = document.getElementById('errorMsg');
+      errorBox.style.display = 'none';
+
+      if (!input) {
+        showError("يرجى إدخال الرقم التسلسلي أولاً.");
+        return;
+      }
+
+      try {
+        // 1. تقسيم الكود إلى: [الوقت المشفر]-[رمز التحقق][span_3](start_span)[span_3](end_span)
+        const parts = input.split('-');
+        if (parts.length !== 2) throw new Error("صيغة خاطئة");
+
+        const encodedTime = parseInt(parts[0], 36);
+        const checksum = parts[1];
+
+        // 2. التحقق من أن الكود لم يتم تأليفه عشوائياً[span_4](start_span)[span_4](end_span)
+        const expectedChecksum = ((encodedTime % 9973) + 1000).toString(36).toUpperCase();
+        if (checksum !== expectedChecksum) {
+          throw new Error("كود مزيف");
+        }
+
+        // 3. فك تشفير وقت إنشاء الكود (بالثواني)[span_5](start_span)[span_5](end_span)
+        const creationTimeSec = encodedTime ^ SECRET_KEY;
+        const currentTimeSec = Math.floor(Date.now() / 1000);
+
+        // 4. حساب فرق الوقت بالثواني[span_6](start_span)[span_6](end_span)
+        const diffSec = currentTimeSec - creationTimeSec;
+
+        // التحقق من شرط الـ 5 دقائق (وأيضاً منع الأكواد المستقبلية لو تم تغيير ساعة الجهاز)[span_7](start_span)[span_7](end_span)
+        if (diffSec < -30 || diffSec > FIVE_MINUTES_SEC) {
+          showError("  انتهت صلاحيته (مر أكثر من 5 دقائق على إصداره).");
+          return;
+        }
+
+        // 5. الكود صحيح! حفظ بيانات التفعيل لمدة شهر في LocalStorage[span_8](start_span)[span_8](end_span)
+        const nowMs = Date.now();
+        const accessData = {
+          serial: input,
+          activatedAt: nowMs,
+          signature: btoa((nowMs ^ SECRET_KEY).toString()) // توقيع لمنع التلاعب[span_9](start_span)[span_9](end_span)
+        };
+
+        localStorage.setItem('vip_access_data', JSON.stringify(accessData));
+
+        // التحويل لصفحة home[span_10](start_span)[span_10](end_span)
+        window.location.replace('home.html');
+
+      } catch (e) {
+        showError("الرقم غلط! تأكد من كتابة الرقم التسلسلي بشكل صحيح.");
+      }
+    }
+
+    function showError(msg) {
+      const errorBox = document.getElementById('errorMsg');
+      errorBox.innerText = msg;
+      errorBox.style.display = 'block';
+    }
+  </script>
+</body>
+</html>
